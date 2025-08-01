@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美团青春版收银系统示例</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+  header { background-color: #ffc300; color: #333; padding: 1rem; display: flex; align-items: center; }
+  header h1 { margin: 0; font-size: 1.5rem; }
+  .container { display: flex; }
+  .menu { flex: 2; padding: 1rem; }
+  .menu-item { border: 1px solid #ddd; padding: 0.5rem; margin-bottom: 0.5rem; display: flex; justify-content: space-between; }
+  .order { flex: 1; border-left: 1px solid #ddd; padding: 1rem; }
+  .order ul { list-style: none; padding: 0; }
+  .order li { margin-bottom: 0.5rem; }
+  .total { font-weight: bold; margin-top: 1rem; }
+  button { background-color: #ffc300; border: none; padding: 0.5rem 1rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>美团青春版收银系统</h1>
+</header>
+<div class="container">
+  <div class="menu">
+    <div class="menu-item" data-price="12">
+      <span>宫保鸡丁</span>
+      <button onclick="addItem('宫保鸡丁', 12)">加入</button>
+    </div>
+    <div class="menu-item" data-price="15">
+      <span>鱼香肉丝</span>
+      <button onclick="addItem('鱼香肉丝', 15)">加入</button>
+    </div>
+    <div class="menu-item" data-price="8">
+      <span>米饭</span>
+      <button onclick="addItem('米饭', 8)">加入</button>
+    </div>
+  </div>
+  <div class="order">
+    <h2>订单</h2>
+    <ul id="order-list"></ul>
+    <div class="total">总计：¥<span id="total-price">0</span></div>
+    <button onclick="checkout()">结账</button>
+  </div>
+</div>
+<script>
+  const order = [];
+  function addItem(name, price) {
+    order.push({ name, price });
+    renderOrder();
+  }
+  function renderOrder() {
+    const list = document.getElementById('order-list');
+    list.innerHTML = '';
+    let total = 0;
+    order.forEach((item, idx) => {
+      const li = document.createElement('li');
+      li.textContent = item.name + ' - ¥' + item.price;
+      list.appendChild(li);
+      total += item.price;
+    });
+    document.getElementById('total-price').textContent = total;
+  }
+  function checkout() {
+    if (order.length === 0) {
+      alert('请选择商品');
+    } else {
+      alert('共计 ¥' + order.reduce((sum, i) => sum + i.price, 0) + '\n谢谢惠顾!');
+      order.length = 0;
+      renderOrder();
+    }
+  }
+</script>
+</body>
+</html>
